@@ -1,0 +1,41 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Página Inicial";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Bem-vindo ao CityBreaks</h1>
+    <p>Encontre as melhores propriedades turísticas.</p>
+</div>
+
+<div class="container">
+    <div class="row">
+        @foreach (var city in Model.Cities)
+        {
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">@city.Name, @city.Country.CountryName</h5>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        @if (city.Properties.Any())
+                        {
+                            @foreach (var property in city.Properties)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    @property.Name
+                                    <span class="badge bg-success rounded-pill">R$ @property.PricePerNight</span>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="list-group-item text-muted">Nenhuma propriedade cadastrada.</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        }
+    </div>
+</div>

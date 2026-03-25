@@ -1,0 +1,21 @@
+﻿@page "{id:int}"
+@model CityBreaks.Web.Pages.DeletePropertyModel
+@{
+    ViewData["Title"] = "Excluir Propriedade";
+}
+
+<div class="container mt-4">
+    <h2>Confirmação de Exclusão</h2>
+    <hr />
+
+    <div class="alert alert-danger">
+        <h4>Atenção!</h4>
+        <p>Você tem certeza que deseja excluir a propriedade <strong>@Model.Property.Name</strong>?</p>
+        <p>Esta ação não apagará os dados do banco, mas a propriedade deixará de aparecer no sistema.</p>
+    </div>
+
+    <form method="post">
+        <button type="submit" class="btn btn-danger">Sim, Excluir</button>
+        <a asp-page="/Index" class="btn btn-outline-secondary ms-2">Cancelar</a>
+    </form>
+</div>
